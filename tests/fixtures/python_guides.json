@@ -1,0 +1,1411 @@
+{
+ "source": "main_cv.py",
+ "cases": [
+  {
+   "rect": [
+    180,
+    53,
+    460,
+    427
+   ],
+   "vertical": {
+    "center": 320,
+    "leftGuide": 250,
+    "rightGuide": 390,
+    "leftTolerance": 236,
+    "rightTolerance": 404
+   },
+   "horizontal": {
+    "centerLine": 222,
+    "bottomGuide": 240,
+    "topGuide": 204
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    140,
+    0,
+    500,
+    480
+   ],
+   "vertical": {
+    "center": 320,
+    "leftGuide": 230,
+    "rightGuide": 410,
+    "leftTolerance": 212,
+    "rightTolerance": 428
+   },
+   "horizontal": {
+    "centerLine": 216,
+    "bottomGuide": 240,
+    "topGuide": 192
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    430,
+    79,
+    850,
+    640
+   ],
+   "vertical": {
+    "center": 640,
+    "leftGuide": 535,
+    "rightGuide": 745,
+    "leftTolerance": 514,
+    "rightTolerance": 766
+   },
+   "horizontal": {
+    "centerLine": 331,
+    "bottomGuide": 359,
+    "topGuide": 303
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    370,
+    0,
+    910,
+    720
+   ],
+   "vertical": {
+    "center": 640,
+    "leftGuide": 505,
+    "rightGuide": 775,
+    "leftTolerance": 478,
+    "rightTolerance": 802
+   },
+   "horizontal": {
+    "centerLine": 324,
+    "bottomGuide": 360,
+    "topGuide": 288
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    644,
+    119,
+    1275,
+    961
+   ],
+   "vertical": {
+    "center": 959,
+    "leftGuide": 801,
+    "rightGuide": 1118,
+    "leftTolerance": 770,
+    "rightTolerance": 1149
+   },
+   "horizontal": {
+    "centerLine": 498,
+    "bottomGuide": 540,
+    "topGuide": 456
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    555,
+    0,
+    1365,
+    1080
+   ],
+   "vertical": {
+    "center": 960,
+    "leftGuide": 757,
+    "rightGuide": 1163,
+    "leftTolerance": 717,
+    "rightTolerance": 1203
+   },
+   "horizontal": {
+    "centerLine": 486,
+    "bottomGuide": 540,
+    "topGuide": 432
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    79,
+    266,
+    640,
+    1014
+   ],
+   "vertical": {
+    "center": 359,
+    "leftGuide": 219,
+    "rightGuide": 500,
+    "leftTolerance": 191,
+    "rightTolerance": 528
+   },
+   "horizontal": {
+    "centerLine": 603,
+    "bottomGuide": 640,
+    "topGuide": 566
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    0,
+    160,
+    720,
+    1120
+   ],
+   "vertical": {
+    "center": 360,
+    "leftGuide": 180,
+    "rightGuide": 540,
+    "leftTolerance": 144,
+    "rightTolerance": 576
+   },
+   "horizontal": {
+    "centerLine": 592,
+    "bottomGuide": 640,
+    "topGuide": 544
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    0,
+    0,
+    480,
+    640
+   ],
+   "vertical": {
+    "center": 240,
+    "leftGuide": 120,
+    "rightGuide": 360,
+    "leftTolerance": 96,
+    "rightTolerance": 384
+   },
+   "horizontal": {
+    "centerLine": 288,
+    "bottomGuide": 320,
+    "topGuide": 256
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    100,
+    50,
+    700,
+    850
+   ],
+   "vertical": {
+    "center": 400,
+    "leftGuide": 250,
+    "rightGuide": 550,
+    "leftTolerance": 220,
+    "rightTolerance": 580
+   },
+   "horizontal": {
+    "centerLine": 410,
+    "bottomGuide": 450,
+    "topGuide": 370
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    10,
+    10,
+    970,
+    1290
+   ],
+   "vertical": {
+    "center": 490,
+    "leftGuide": 250,
+    "rightGuide": 730,
+    "leftTolerance": 202,
+    "rightTolerance": 778
+   },
+   "horizontal": {
+    "centerLine": 586,
+    "bottomGuide": 650,
+    "topGuide": 522
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    0,
+    0,
+    301,
+    400
+   ],
+   "vertical": {
+    "center": 150,
+    "leftGuide": 75,
+    "rightGuide": 226,
+    "leftTolerance": 60,
+    "rightTolerance": 241
+   },
+   "horizontal": {
+    "centerLine": 180,
+    "bottomGuide": 200,
+    "topGuide": 160
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    3,
+    5,
+    341,
+    456
+   ],
+   "vertical": {
+    "center": 172,
+    "leftGuide": 87,
+    "rightGuide": 257,
+    "leftTolerance": 71,
+    "rightTolerance": 273
+   },
+   "horizontal": {
+    "centerLine": 208,
+    "bottomGuide": 230,
+    "topGuide": 186
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    6,
+    10,
+    381,
+    511
+   ],
+   "vertical": {
+    "center": 193,
+    "leftGuide": 99,
+    "rightGuide": 288,
+    "leftTolerance": 81,
+    "rightTolerance": 306
+   },
+   "horizontal": {
+    "centerLine": 235,
+    "bottomGuide": 260,
+    "topGuide": 210
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    9,
+    15,
+    421,
+    563
+   ],
+   "vertical": {
+    "center": 215,
+    "leftGuide": 112,
+    "rightGuide": 318,
+    "leftTolerance": 92,
+    "rightTolerance": 338
+   },
+   "horizontal": {
+    "centerLine": 262,
+    "bottomGuide": 289,
+    "topGuide": 235
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    12,
+    20,
+    461,
+    619
+   ],
+   "vertical": {
+    "center": 236,
+    "leftGuide": 124,
+    "rightGuide": 349,
+    "leftTolerance": 102,
+    "rightTolerance": 371
+   },
+   "horizontal": {
+    "centerLine": 290,
+    "bottomGuide": 319,
+    "topGuide": 261
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    15,
+    25,
+    501,
+    674
+   ],
+   "vertical": {
+    "center": 258,
+    "leftGuide": 136,
+    "rightGuide": 380,
+    "leftTolerance": 112,
+    "rightTolerance": 404
+   },
+   "horizontal": {
+    "centerLine": 317,
+    "bottomGuide": 349,
+    "topGuide": 285
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    18,
+    30,
+    541,
+    726
+   ],
+   "vertical": {
+    "center": 279,
+    "leftGuide": 148,
+    "rightGuide": 411,
+    "leftTolerance": 122,
+    "rightTolerance": 437
+   },
+   "horizontal": {
+    "centerLine": 344,
+    "bottomGuide": 378,
+    "topGuide": 310
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    21,
+    35,
+    581,
+    782
+   ],
+   "vertical": {
+    "center": 301,
+    "leftGuide": 161,
+    "rightGuide": 441,
+    "leftTolerance": 133,
+    "rightTolerance": 469
+   },
+   "horizontal": {
+    "centerLine": 371,
+    "bottomGuide": 408,
+    "topGuide": 334
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    24,
+    40,
+    621,
+    837
+   ],
+   "vertical": {
+    "center": 322,
+    "leftGuide": 173,
+    "rightGuide": 472,
+    "leftTolerance": 144,
+    "rightTolerance": 501
+   },
+   "horizontal": {
+    "centerLine": 399,
+    "bottomGuide": 438,
+    "topGuide": 360
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    27,
+    45,
+    661,
+    889
+   ],
+   "vertical": {
+    "center": 344,
+    "leftGuide": 185,
+    "rightGuide": 503,
+    "leftTolerance": 154,
+    "rightTolerance": 534
+   },
+   "horizontal": {
+    "centerLine": 425,
+    "bottomGuide": 467,
+    "topGuide": 383
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    30,
+    50,
+    701,
+    945
+   ],
+   "vertical": {
+    "center": 365,
+    "leftGuide": 197,
+    "rightGuide": 534,
+    "leftTolerance": 164,
+    "rightTolerance": 567
+   },
+   "horizontal": {
+    "centerLine": 453,
+    "bottomGuide": 497,
+    "topGuide": 409
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    33,
+    55,
+    741,
+    1000
+   ],
+   "vertical": {
+    "center": 387,
+    "leftGuide": 210,
+    "rightGuide": 564,
+    "leftTolerance": 175,
+    "rightTolerance": 599
+   },
+   "horizontal": {
+    "centerLine": 480,
+    "bottomGuide": 527,
+    "topGuide": 433
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    36,
+    60,
+    781,
+    1052
+   ],
+   "vertical": {
+    "center": 408,
+    "leftGuide": 222,
+    "rightGuide": 595,
+    "leftTolerance": 185,
+    "rightTolerance": 632
+   },
+   "horizontal": {
+    "centerLine": 507,
+    "bottomGuide": 556,
+    "topGuide": 458
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    39,
+    65,
+    821,
+    1108
+   ],
+   "vertical": {
+    "center": 430,
+    "leftGuide": 234,
+    "rightGuide": 626,
+    "leftTolerance": 195,
+    "rightTolerance": 665
+   },
+   "horizontal": {
+    "centerLine": 534,
+    "bottomGuide": 586,
+    "topGuide": 482
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    42,
+    70,
+    861,
+    1163
+   ],
+   "vertical": {
+    "center": 451,
+    "leftGuide": 246,
+    "rightGuide": 657,
+    "leftTolerance": 206,
+    "rightTolerance": 697
+   },
+   "horizontal": {
+    "centerLine": 562,
+    "bottomGuide": 616,
+    "topGuide": 508
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    45,
+    75,
+    901,
+    1215
+   ],
+   "vertical": {
+    "center": 473,
+    "leftGuide": 259,
+    "rightGuide": 687,
+    "leftTolerance": 217,
+    "rightTolerance": 729
+   },
+   "horizontal": {
+    "centerLine": 588,
+    "bottomGuide": 645,
+    "topGuide": 531
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    48,
+    80,
+    941,
+    1271
+   ],
+   "vertical": {
+    "center": 494,
+    "leftGuide": 271,
+    "rightGuide": 718,
+    "leftTolerance": 227,
+    "rightTolerance": 762
+   },
+   "horizontal": {
+    "centerLine": 616,
+    "bottomGuide": 675,
+    "topGuide": 557
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    51,
+    85,
+    981,
+    1326
+   ],
+   "vertical": {
+    "center": 516,
+    "leftGuide": 283,
+    "rightGuide": 749,
+    "leftTolerance": 237,
+    "rightTolerance": 795
+   },
+   "horizontal": {
+    "centerLine": 643,
+    "bottomGuide": 705,
+    "topGuide": 581
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    54,
+    90,
+    1021,
+    1378
+   ],
+   "vertical": {
+    "center": 537,
+    "leftGuide": 295,
+    "rightGuide": 780,
+    "leftTolerance": 247,
+    "rightTolerance": 828
+   },
+   "horizontal": {
+    "centerLine": 670,
+    "bottomGuide": 734,
+    "topGuide": 606
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    57,
+    95,
+    1061,
+    1434
+   ],
+   "vertical": {
+    "center": 559,
+    "leftGuide": 308,
+    "rightGuide": 810,
+    "leftTolerance": 258,
+    "rightTolerance": 860
+   },
+   "horizontal": {
+    "centerLine": 698,
+    "bottomGuide": 764,
+    "topGuide": 632
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    60,
+    100,
+    1101,
+    1489
+   ],
+   "vertical": {
+    "center": 580,
+    "leftGuide": 320,
+    "rightGuide": 841,
+    "leftTolerance": 268,
+    "rightTolerance": 893
+   },
+   "horizontal": {
+    "centerLine": 725,
+    "bottomGuide": 794,
+    "topGuide": 656
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    63,
+    105,
+    1141,
+    1541
+   ],
+   "vertical": {
+    "center": 602,
+    "leftGuide": 332,
+    "rightGuide": 872,
+    "leftTolerance": 279,
+    "rightTolerance": 925
+   },
+   "horizontal": {
+    "centerLine": 752,
+    "bottomGuide": 823,
+    "topGuide": 681
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    66,
+    110,
+    1181,
+    1597
+   ],
+   "vertical": {
+    "center": 623,
+    "leftGuide": 344,
+    "rightGuide": 903,
+    "leftTolerance": 289,
+    "rightTolerance": 958
+   },
+   "horizontal": {
+    "centerLine": 779,
+    "bottomGuide": 853,
+    "topGuide": 705
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    69,
+    115,
+    1221,
+    1652
+   ],
+   "vertical": {
+    "center": 645,
+    "leftGuide": 357,
+    "rightGuide": 933,
+    "leftTolerance": 300,
+    "rightTolerance": 990
+   },
+   "horizontal": {
+    "centerLine": 807,
+    "bottomGuide": 883,
+    "topGuide": 731
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    72,
+    120,
+    1261,
+    1704
+   ],
+   "vertical": {
+    "center": 666,
+    "leftGuide": 369,
+    "rightGuide": 964,
+    "leftTolerance": 310,
+    "rightTolerance": 1023
+   },
+   "horizontal": {
+    "centerLine": 833,
+    "bottomGuide": 912,
+    "topGuide": 754
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    75,
+    125,
+    1301,
+    1760
+   ],
+   "vertical": {
+    "center": 688,
+    "leftGuide": 381,
+    "rightGuide": 995,
+    "leftTolerance": 320,
+    "rightTolerance": 1056
+   },
+   "horizontal": {
+    "centerLine": 861,
+    "bottomGuide": 942,
+    "topGuide": 780
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "rect": [
+    78,
+    130,
+    1341,
+    1815
+   ],
+   "vertical": {
+    "center": 709,
+    "leftGuide": 393,
+    "rightGuide": 1026,
+    "leftTolerance": 330,
+    "rightTolerance": 1089
+   },
+   "horizontal": {
+    "centerLine": 888,
+    "bottomGuide": 972,
+    "topGuide": 804
+   },
+   "colors_bgr": {
+    "center": [
+     255,
+     220,
+     100
+    ],
+    "guide": [
+     255,
+     200,
+     0
+    ],
+    "tolerance": [
+     255,
+     255,
+     255
+    ]
+   }
+  }
+ ]
+}

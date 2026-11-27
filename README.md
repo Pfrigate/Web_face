@@ -1,0 +1,85 @@
+# Recortador de cara 3:4
+
+Versión web del recortador de `main_cv.py`. Detecta la cara (MediaPipe, `blaze_face_short_range`), superpone la plantilla de guías 3:4 y exporta el recorte en JPEG, con un mínimo de 480×640. Todo se procesa en el navegador.
+
+## Instalación
+
+```bash
+npm install          # al terminar, copia el wasm de MediaPipe a public/mediapipe/wasm y descarga el modelo
+npm run dev          # https://localhost:5173
+npm test             # tests de geometría (Vitest)
+npm run build        # genera la versión estática en dist/
+```
+
+**Modelo.** `npm install` intenta descargar el modelo a `public/models/blaze_face_short_range.tflite`. Si la red lo bloquea (proxy o inspección TLS), descárgalo a mano y guárdalo con ese nombre:
+<https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite>.
+También puedes reintentar con `npm run setup:assets`. Una vez en `public/`, la app no usa ningún CDN.
+
+## Probar desde el celular
+
+La cámara solo funciona por HTTPS o en `localhost`. Vite sirve por HTTPS con un certificado autofirmado (`@vitejs/plugin-basic-ssl`) y queda accesible desde la red local.
+
+1. Ejecuta `npm run dev` y copia la URL de **Network** que aparece, por ejemplo `https://192.168.1.20:5173`.
+2. Conecta el celular a la **misma red Wi-Fi** y abre esa URL.
+3. Acepta la advertencia del certificado:
+   - **Chrome (Android):** «Avanzado» → «Continuar».
+   - **Safari (iOS):** «Mostrar detalles» → «visitar este sitio web».
+4. Si no carga, revisa que el firewall de Windows permita Node.js en redes privadas.
+
+## Uso
+
+- **Foto:** arrastra o elige una imagen; se respeta la orientación EXIF. La app propone un recuadro a partir de la cara, que puedes mover (arrastrando) y redimensionar (desde las esquinas). También puedes usar las flechas y las teclas `+`/`−`. El recuadro mantiene 3:4, no baja de 480×640 y no sale de la imagen.
+- **Webcam:** usa un recuadro fijo centrado (el más grande que cabe en el alto). La plantilla se pone verde cuando la cara cumple las tolerancias y solo entonces se habilita «Capturar»; «Forzar captura» lo salta. La vista previa se muestra en espejo, pero la captura y las coordenadas no.
+- **Resolución de la webcam:** por defecto se pide la **máxima** de la cámara. Se abre pidiendo hasta 4K y luego se sube al alto máximo que informa `getCapabilities()`; Firefox no lo soporta y se queda con lo más cercano a 4K. El selector permite bajar a 1920×1080 o 1280×720 si la cámara pierde fps a resolución máxima. Los presets están en `CAMERA_RESOLUTIONS` ([src/config.js](src/config.js)).
+- **Exportar:** JPEG a la resolución nativa del recorte o exactamente a 480×640, con calidad configurable y sin las líneas de la plantilla. `exportCrop()` en [src/exporter.js](src/exporter.js) devuelve un `Blob`, listo para subirlo a un servidor más adelante.
+
+## Plantilla y validación
+
+Todos los porcentajes, colores y tamaños están en [src/config.js](src/config.js) y son fracciones del recuadro.
+
+| Línea | Posición | Color |
+|---|---|---|
+| Tolerancias verticales | 20 % / 80 % | blanco |
+| Guías verticales | 25 % / 75 % | celeste `rgb(0,200,255)` |
+| Centro vertical | 50 % | celeste claro `rgb(100,220,255)` |
+| Guía superior / inferior | 40 % / 50 % | celeste |
+| Línea central horizontal (`cy55`) | 45 % | celeste claro |
+
+La cara es válida cuando:
+- su borde izquierdo está entre el 20 % y el 25 % del recuadro;
+- su borde derecho está entre el 75 % y el 80 %;
+- la **línea de los ojos** está entre el 40 % y el 50 %. Lo ideal es el 45 %, la intersección de las líneas centrales.
+
+La línea de los ojos es el promedio de los dos keypoints de ojos de MediaPipe. Si el detector no diera keypoints, se usa el centro de la caja como respaldo. En la vista se dibujan los ojos como dos puntos unidos por una línea.
+
+## Diferencias con `main_cv.py`
+
+- **Recuadro automático:** usa `ancho = ancho_cara / 0.5`, con la cara centrada al 50 % en horizontal y **los ojos** al 45 % en vertical. Python usa `alto = 2.5 × alto_cara` y coloca el punto al 45 % de la caja de la cara en el **50 %** del recuadro. Con eso el centro de la cara queda al ~52 %, fuera de la tolerancia del 40–50 %. Además, el 2.5 estaba calibrado para las cajas de Haar.
+- **Mínimo:** 480 de ancho × 640 de alto. En Python está invertido (`MIN_MASCARA_ANCHO = 640`, `MIN_MASCARA_ALTO = 480`).
+- **Validación de posición:** Python no la tenía; solo comprobaba el tamaño y si el recuadro se salía del frame.
+- **Recorte sin espejar:** Python guardaba el recorte espejado.
+- **Nombres de las guías:** en Python están invertidos (`bottom_guide` = 40 %). Aquí se llaman `topGuide` (40 %) y `bottomGuide` (50 %).
+- **Píxeles de las guías:** se replica la aritmética entera de Python (`guidePixels`). En tamaños donde el porcentaje no da un entero, la línea puede desviarse hasta ~1,8 px del valor exacto, igual que en Python. Los tests lo comprueban con valores generados por el propio Python.
+
+## Tests
+
+[tests/fixtures/python_guides.json](tests/fixtures/python_guides.json) se genera ejecutando el `dibujar_mascara` real de `main_cv.py` y registrando cada `cv2.line`. Para regenerarlo:
+
+```bash
+D:/w_space/python/webcam_face/.venv/Scripts/python.exe scripts/gen_python_fixtures.py D:/w_space/python/webcam_face/main_cv.py tests/fixtures/python_guides.json
+```
+
+## Estructura
+
+```
+src/config.js        constantes (porcentajes, colores, mínimo, cámara, JPEG)
+src/geometry.js      funciones puras: guías, recuadro desde la cara, validación, mover/redimensionar
+src/messages.js      textos de las indicaciones
+src/detector.js      MediaPipe Face Detector (IMAGE / VIDEO)
+src/camera.js        getUserMedia, selector de cámara, errores de permisos
+src/image-loader.js  carga con orientación EXIF y captura de frames
+src/overlay.js       dibujo de la máscara y la plantilla (canvas a resolución nativa)
+src/editor.js        mover y redimensionar el recuadro
+src/exporter.js      exportCrop() → Blob JPEG
+src/main.js          interfaz
+```

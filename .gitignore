@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Copiado desde node_modules en postinstall (scripts/setup-assets.js)
+public/mediapipe/

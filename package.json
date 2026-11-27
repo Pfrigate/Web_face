@@ -1,0 +1,24 @@
+{
+  "name": "web-face-cropper",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Recortador de fotos de cara 3:4 con plantilla de guías, 100 % en el navegador.",
+  "scripts": {
+    "postinstall": "node scripts/setup-assets.js",
+    "setup:assets": "node scripts/setup-assets.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "2.3.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}
