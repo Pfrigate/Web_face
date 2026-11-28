@@ -1,17 +1,24 @@
 # Recortador de cara 3:4
 
-Versión web del recortador de `main_cv.py`. Detecta la cara (MediaPipe, `blaze_face_short_range`), superpone la plantilla de guías 3:4 y exporta el recorte en JPEG, con un mínimo de 480×640. Todo se procesa en el navegador.
+Versión web del recortador de `main_cv.py`. Superpone la plantilla de guías 3:4 y exporta el recorte en JPEG, con un mínimo de 480×640. Todo se procesa en el navegador.
+
+Hay dos páginas:
+
+| Página | URL | Qué hace |
+|---|---|---|
+| **Manual** | `https://…:5173/` | Plantilla fija, sin detección de cara. El recuadro se coloca a mano y se captura cuando quieras. No descarga MediaPipe. |
+| **Con detección** | `https://…:5173/auto.html` | Detecta la cara (MediaPipe, `blaze_face_short_range`), propone el recuadro y valida la posición en vivo. |
 
 ## Instalación
 
 ```bash
 npm install          # al terminar, copia el wasm de MediaPipe a public/mediapipe/wasm y descarga el modelo
-npm run dev          # https://localhost:5173
+npm run dev          # https://localhost:5173 (manual) y https://localhost:5173/auto.html (con detección)
 npm test             # tests de geometría (Vitest)
-npm run build        # genera la versión estática en dist/
+npm run build        # genera las dos páginas estáticas en dist/
 ```
 
-**Modelo.** `npm install` intenta descargar el modelo a `public/models/blaze_face_short_range.tflite`. Si la red lo bloquea (proxy o inspección TLS), descárgalo a mano y guárdalo con ese nombre:
+**Modelo (solo para `auto.html`).** La página manual no lo necesita. `npm install` intenta descargar el modelo a `public/models/blaze_face_short_range.tflite`. Si la red lo bloquea (proxy o inspección TLS), descárgalo a mano y guárdalo con ese nombre:
 <https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite>.
 También puedes reintentar con `npm run setup:assets`. Una vez en `public/`, la app no usa ningún CDN.
 
@@ -26,7 +33,13 @@ La cámara solo funciona por HTTPS o en `localhost`. Vite sirve por HTTPS con un
    - **Safari (iOS):** «Mostrar detalles» → «visitar este sitio web».
 4. Si no carga, revisa que el firewall de Windows permita Node.js en redes privadas.
 
-## Uso
+## Uso de la versión manual (`/`)
+
+- **Foto:** arrastra o elige una imagen. Aparece un recuadro 3:4 centrado (78 % de la imagen, como el modo manual de Python, llevado a 480×640 si hace falta). Muévelo y redimensiónalo a mano; «Centrar recuadro» lo vuelve a colocar.
+- **Webcam:** usa la misma plantilla fija, centrada y lo más grande posible en el alto. «Capturar» está siempre disponible, salvo que la cámara no alcance 480×640. La plantilla no cambia de color porque no hay validación.
+- Mover/redimensionar, resolución de la webcam, espejo y exportación funcionan igual que en la versión con detección (ver abajo).
+
+## Uso de la versión con detección (`/auto.html`)
 
 - **Foto:** arrastra o elige una imagen; se respeta la orientación EXIF. La app propone un recuadro a partir de la cara, que puedes mover (arrastrando) y redimensionar (desde las esquinas). También puedes usar las flechas y las teclas `+`/`−`. El recuadro mantiene 3:4, no baja de 480×640 y no sale de la imagen.
 - **Webcam:** usa un recuadro fijo centrado (el más grande que cabe en el alto). La plantilla se pone verde cuando la cara cumple las tolerancias y solo entonces se habilita «Capturar»; «Forzar captura» lo salta. La vista previa se muestra en espejo, pero la captura y las coordenadas no.
@@ -81,5 +94,8 @@ src/image-loader.js  carga con orientación EXIF y captura de frames
 src/overlay.js       dibujo de la máscara y la plantilla (canvas a resolución nativa)
 src/editor.js        mover y redimensionar el recuadro
 src/exporter.js      exportCrop() → Blob JPEG
-src/main.js          interfaz
+src/main.js          interfaz con detección (auto.html)
+src/manual.js        interfaz manual (index.html); no importa detector.js
+index.html           página manual
+auto.html            página con detección
 ```

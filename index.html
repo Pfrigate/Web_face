@@ -4,13 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Recortador de cara 3:4</title>
+    <title>Recortador 3:4 manual</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <header class="app-header">
-      <h1>Recortador de cara 3:4</h1>
-      <p id="detector-status" class="muted">Cargando detector…</p>
+      <h1>Recortador 3:4 manual</h1>
+      <p class="muted">Plantilla fija</p>
+      <a href="/auto.html" style="margin-left: auto">V 1.0</a>
     </header>
 
     <main>
@@ -27,7 +28,7 @@
         <button id="btn-webcam" class="btn primary" type="button">Usar la webcam</button>
       </section>
 
-      <!-- Webcam en vivo -->
+      <!-- Webcam en vivo con plantilla fija -->
       <section id="webcam-view" class="view" hidden>
         <div class="toolbar">
           <label id="camera-select-wrap" hidden>
@@ -50,10 +51,8 @@
         </div>
         <div class="feedback">
           <p id="cam-status" class="status"></p>
-          <ul id="cam-hints" class="hints"></ul>
         </div>
         <div class="actions">
-          <label class="check"><input id="force-capture" type="checkbox" /> Forzar captura</label>
           <button id="btn-capture" class="btn primary" type="button" disabled>Capturar</button>
         </div>
       </section>
@@ -66,13 +65,12 @@
           </div>
         </div>
         <div class="feedback">
-          <p id="ed-status" class="status"></p>
-          <ul id="ed-hints" class="hints"></ul>
+          <p id="ed-status" class="status">Arrastra el recuadro para moverlo y sus esquinas para cambiar el tamaño.</p>
           <p id="ed-info" class="muted"></p>
         </div>
         <form id="export-form" class="export" onsubmit="return false">
           <div class="row">
-            <button id="btn-auto-rect" class="btn" type="button">Recuadro automático</button>
+            <button id="btn-center-rect" class="btn" type="button">Centrar recuadro</button>
             <button id="btn-new" class="btn" type="button">Nueva foto</button>
           </div>
           <fieldset>
@@ -93,6 +91,6 @@
       </section>
     </main>
 
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/manual.js"></script>
   </body>
 </html>
