@@ -24,8 +24,8 @@
           <strong>Arrastra una foto aquí</strong>
           <span>o haz clic para elegir un archivo</span>
         </label>
-        <div class="or">o</div>
-        <button id="btn-webcam" class="btn primary" type="button">Usar la webcam</button>
+        <!-- <div class="or">o</div> -->
+        <!-- <button id="btn-webcam" class="btn primary" type="button">Usar la webcam</button> -->
       </section>
 
       <!-- Webcam en vivo con plantilla fija -->
@@ -61,10 +61,18 @@
       <section id="editor-view" class="view" hidden>
         <div class="stage-wrap">
           <div id="ed-stage" class="stage">
-            <canvas id="ed-overlay" class="overlay" tabindex="0" aria-label="Recuadro de recorte: arrastra para mover, esquinas para redimensionar, flechas para mover, + y − para cambiar el tamaño"></canvas>
+            <canvas id="ed-overlay" class="overlay" tabindex="0" aria-label="Recuadro de recorte: arrastra para mover, esquinas para redimensionar, flechas para mover, + y − para cambiar el tamaño, rueda del mouse para hacer zoom, 0 para quitar el zoom"></canvas>
           </div>
         </div>
         <div class="feedback">
+          <div class="zoom-bar">
+            <span>Zoom</span>
+            <button id="btn-zoom-out" class="btn" type="button" aria-label="Alejar">−</button>
+            <output id="zoom-level">100 %</output>
+            <button id="btn-zoom-in" class="btn" type="button" aria-label="Acercar">+</button>
+            <button id="btn-zoom-fit" class="btn" type="button" disabled>Ajustar a la vista</button>
+          </div>
+          <p class="muted">Rueda del mouse sobre la imagen: zoom. Con zoom, arrastra fuera del recuadro para desplazarte.</p>
           <p id="ed-status" class="status">Arrastra el recuadro para moverlo y sus esquinas para cambiar el tamaño.</p>
           <p id="ed-info" class="muted"></p>
         </div>

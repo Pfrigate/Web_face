@@ -9,7 +9,7 @@ import {
   WEBCAM_RECT_SCALE,
 } from './config.js';
 import { cameraErrorMessage, cameraSupported, listCameras, startCamera, stopCamera } from './camera.js';
-import { Editor } from './editor.js';
+import { Editor, bindZoomControls } from './editor.js';
 import { defaultFilename, downloadBlob, exportCrop, sanitizeFilename } from './exporter.js';
 import { MIN_UNIT, centeredRect, maxUnitFor, meetsMinimum, scaleRectAroundCenter } from './geometry.js';
 import { captureVideoFrame, loadImageFile } from './image-loader.js';
@@ -125,7 +125,8 @@ el.resSelect.replaceChildren(
 );
 el.resSelect.value = CAMERA_DEFAULT_RESOLUTION;
 
-el.btnWebcam.addEventListener('click', () => enterWebcam());
+// Opcional: si se quita el botón del HTML, la página queda solo con subida de fotos.
+el.btnWebcam?.addEventListener('click', () => enterWebcam());
 el.btnExitWebcam.addEventListener('click', () => {
   exitWebcam();
   showView('home');
@@ -249,6 +250,12 @@ const editor = new Editor(el.edOverlay, {
     el.edInfo.textContent = `Imagen ${ed.source.width}×${ed.source.height} · recuadro ${rect.width}×${rect.height} en (${rect.x}, ${rect.y})`;
     el.btnExport.disabled = !meetsMinimum(rect);
   },
+});
+bindZoomControls(editor, {
+  zoomIn: $('btn-zoom-in'),
+  zoomOut: $('btn-zoom-out'),
+  fit: $('btn-zoom-fit'),
+  level: $('zoom-level'),
 });
 
 /**

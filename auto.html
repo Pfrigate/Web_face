@@ -62,10 +62,18 @@
       <section id="editor-view" class="view" hidden>
         <div class="stage-wrap">
           <div id="ed-stage" class="stage">
-            <canvas id="ed-overlay" class="overlay" tabindex="0" aria-label="Recuadro de recorte: arrastra para mover, esquinas para redimensionar, flechas para mover, + y − para cambiar el tamaño"></canvas>
+            <canvas id="ed-overlay" class="overlay" tabindex="0" aria-label="Recuadro de recorte: arrastra para mover, esquinas para redimensionar, flechas para mover, + y − para cambiar el tamaño, rueda del mouse para hacer zoom, 0 para quitar el zoom"></canvas>
           </div>
         </div>
         <div class="feedback">
+          <div class="zoom-bar">
+            <span>Zoom</span>
+            <button id="btn-zoom-out" class="btn" type="button" aria-label="Alejar">−</button>
+            <output id="zoom-level">100 %</output>
+            <button id="btn-zoom-in" class="btn" type="button" aria-label="Acercar">+</button>
+            <button id="btn-zoom-fit" class="btn" type="button" disabled>Ajustar a la vista</button>
+          </div>
+          <p class="muted">Rueda del mouse sobre la imagen: zoom. Con zoom, arrastra fuera del recuadro para desplazarte.</p>
           <p id="ed-status" class="status"></p>
           <ul id="ed-hints" class="hints"></ul>
           <p id="ed-info" class="muted"></p>

@@ -77,6 +77,14 @@ select { max-width: 60vw; }
 .stage { position: relative; line-height: 0; max-width: 100%; }
 .stage .base { display: block; max-width: 100%; max-height: 68vh; width: auto; height: auto; }
 .stage .overlay { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+/* Zoom del editor: el visor mantiene el alto de la imagen ajustada y se desplaza.
+   display:block + margin:auto (y no flex center) para poder desplazarse hacia la izquierda. */
+.stage-wrap.zoomed { display: block; overflow: auto; overscroll-behavior: contain; }
+.stage-wrap.zoomed .stage { max-width: none; width: fit-content; margin: 0 auto; }
+.stage-wrap.zoomed .stage .base { max-width: none; max-height: none; }
+.zoom-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+.zoom-bar .btn { padding: 0.3rem 0.65rem; }
+.zoom-bar output { min-width: 4.5ch; text-align: center; font-variant-numeric: tabular-nums; }
 /* Espejo solo en la vista previa; las coordenadas y la exportación no se espejan */
 .stage.mirrored .base, .stage.mirrored .overlay { transform: scaleX(-1); }
 

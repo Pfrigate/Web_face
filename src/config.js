@@ -121,3 +121,15 @@ export const DRAW = Object.freeze({
   handleSize: 14,
   handleHitRadius: 22,
 });
+
+/**
+ * Zoom del editor con la rueda del mouse (solo vista; no cambia la exportación).
+ * 1 = imagen ajustada a la pantalla. El máximo es el menor entre `maxZoom` y el
+ * zoom en que cada píxel nativo ocupa `maxCssPerNative` píxeles de pantalla.
+ */
+export const ZOOM = Object.freeze({
+  maxZoom: 20,
+  maxCssPerNative: 2,
+  wheelSpeed: 0.0015, // factor por unidad de deltaY: zoom × e^(−deltaY·wheelSpeed)
+  buttonStep: 1.25,
+});
