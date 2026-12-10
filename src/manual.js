@@ -4,6 +4,7 @@ import {
   CAMERA_DEFAULT_RESOLUTION,
   CAMERA_RESOLUTIONS,
   DEFAULT_RECT_SCALE,
+  EXACT_EXPORT,
   JPEG,
   MIN_CROP,
   WEBCAM_RECT_SCALE,
@@ -38,9 +39,6 @@ const el = {
   edStage: $('ed-stage'),
   edOverlay: $('ed-overlay'),
   edInfo: $('ed-info'),
-  nativeSize: $('native-size'),
-  quality: $('quality'),
-  qualityOut: $('quality-out'),
   filename: $('filename'),
   btnCenterRect: $('btn-center-rect'),
   btnNew: $('btn-new'),
@@ -246,7 +244,6 @@ const ed = { source: null };
 const editor = new Editor(el.edOverlay, {
   evaluate: () => ({ state: 'default', face: null }),
   onChange(rect) {
-    el.nativeSize.textContent = `(${rect.width}×${rect.height})`;
     el.edInfo.textContent = `Imagen ${ed.source.width}×${ed.source.height} · recuadro ${rect.width}×${rect.height} en (${rect.x}, ${rect.y})`;
     el.btnExport.disabled = !meetsMinimum(rect);
   },
@@ -294,22 +291,15 @@ el.btnNew.addEventListener('click', () => {
   showView('home');
 });
 
-el.quality.addEventListener('input', () => {
-  el.qualityOut.textContent = el.quality.value;
-});
-el.quality.value = String(Math.round(JPEG.defaultQuality * 100));
-el.qualityOut.textContent = el.quality.value;
-
+// Siempre 480×640 (EXACT_EXPORT) a calidad 100 % (JPEG.quality).
 el.btnExport.addEventListener('click', async () => {
   if (!ed.source || !editor.rect) return;
-  const exact = document.querySelector('input[name="size"]:checked')?.value === 'exact';
   const name = sanitizeFilename(el.filename.value) || defaultFilename();
   el.btnExport.disabled = true;
   try {
-    const blob = await exportCrop(ed.source, editor.rect, { quality: Number(el.quality.value) / 100, exact });
+    const blob = await exportCrop(ed.source, editor.rect, { quality: JPEG.quality, exact: true });
     downloadBlob(blob, `${name}.jpg`);
-    const size = exact ? '480×640' : `${editor.rect.width}×${editor.rect.height}`;
-    addMessage(`Exportado ${name}.jpg (${size}, ${(blob.size / 1024).toFixed(0)} KB).`, 'info');
+    addMessage(`Exportado ${name}.jpg (${EXACT_EXPORT.width}×${EXACT_EXPORT.height}, ${(blob.size / 1024).toFixed(0)} KB).`, 'info');
   } catch (err) {
     addMessage(err.message, 'error');
   } finally {

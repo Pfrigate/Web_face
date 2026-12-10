@@ -6,10 +6,11 @@ import { EXACT_EXPORT, JPEG, MIN_CROP } from './config.js';
  * @param {CanvasImageSource} source  imagen nativa (canvas, ImageBitmap, <img>)
  * @param {{x,y,width,height}} rect   recorte en píxeles nativos
  * @param {{ quality?: number, exact?: boolean }} [opts]
- *        exact = true → exactamente 480×640; si no, resolución nativa del recorte.
+ *        Por defecto: exactamente 480×640 (exact = true) y calidad JPEG.quality (100 %).
+ *        exact = false → resolución nativa del recorte (la interfaz ya no lo usa).
  * @returns {Promise<Blob>}
  */
-export async function exportCrop(source, rect, { quality = JPEG.defaultQuality, exact = false } = {}) {
+export async function exportCrop(source, rect, { quality = JPEG.quality, exact = true } = {}) {
   if (rect.width < MIN_CROP.width || rect.height < MIN_CROP.height) {
     throw new Error(`El recorte (${rect.width}×${rect.height}) es menor que el mínimo ${MIN_CROP.width}×${MIN_CROP.height}.`);
   }

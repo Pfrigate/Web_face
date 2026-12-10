@@ -76,8 +76,8 @@ export const DETECTOR = Object.freeze({
   minDetectionConfidence: 0.5,
 });
 
-/** Exportación JPEG. */
-export const JPEG = Object.freeze({ defaultQuality: 0.92, minQuality: 0.5, maxQuality: 1 });
+/** Exportación JPEG: siempre a EXACT_EXPORT (480×640) y con esta calidad (1 = 100 %). */
+export const JPEG = Object.freeze({ quality: 1, minQuality: 0.5, maxQuality: 1 });
 
 /**
  * Colores. Python usa BGR; aquí están convertidos a RGB:
