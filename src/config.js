@@ -123,6 +123,13 @@ export const DRAW = Object.freeze({
 });
 
 /**
+ * Rotación de la imagen en el editor, antes del recorte: pasos de 90° más un
+ * ángulo fino. Con ángulo fino la imagen se agranda para entrar completa y las
+ * esquinas vacías se rellenan con `fill`.
+ */
+export const ROTATION = Object.freeze({ fineMin: -45, fineMax: 45, fineStep: 0.5, fill: '#ffffff' });
+
+/**
  * Zoom del editor con la rueda del mouse (solo vista; no cambia la exportación).
  * 1 = imagen ajustada a la pantalla. El máximo es el menor entre `maxZoom` y el
  * zoom en que cada píxel nativo ocupa `maxCssPerNative` píxeles de pantalla.

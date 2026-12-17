@@ -73,6 +73,14 @@
             <button id="btn-zoom-in" class="btn" type="button" aria-label="Acercar">+</button>
             <button id="btn-zoom-fit" class="btn" type="button" disabled>Ajustar a la vista</button>
           </div>
+          <div class="zoom-bar rotate-bar">
+            <span>Rotar</span>
+            <button id="btn-rot-left" class="btn" type="button" title="Girar 90° a la izquierda" aria-label="Girar 90° a la izquierda">↺ 90°</button>
+            <button id="btn-rot-right" class="btn" type="button" title="Girar 90° a la derecha" aria-label="Girar 90° a la derecha">↻ 90°</button>
+            <input id="rot-fine" type="range" value="0" aria-label="Ángulo fino" />
+            <output id="rot-level">0°</output>
+            <button id="btn-rot-reset" class="btn" type="button" disabled>Restablecer</button>
+          </div>
           <p class="muted">Rueda del mouse sobre la imagen: zoom. Con zoom, arrastra fuera del recuadro para desplazarte.</p>
           <p id="ed-status" class="status"></p>
           <ul id="ed-hints" class="hints"></ul>

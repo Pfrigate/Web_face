@@ -301,3 +301,67 @@ export function scaleRectAroundCenter(rect, deltaUnits, frameW, frameH) {
     frameH,
   );
 }
+
+// ---------------------------------------------------------------------------
+// Rotación de la imagen (antes del recorte)
+// Ángulo en grados, positivo = horario en pantalla (canvas con y hacia abajo).
+// La imagen rotada se centra en un frame que la contiene completa.
+// ---------------------------------------------------------------------------
+
+/** cos/sin exactos en múltiplos de 90° (sin restos como 6e-17). */
+function trig(deg) {
+  const d = ((deg % 360) + 360) % 360;
+  if (d % 90 === 0) {
+    const q = d / 90;
+    return { c: [1, 0, -1, 0][q], s: [0, 1, 0, -1][q] };
+  }
+  const rad = (d * Math.PI) / 180;
+  return { c: Math.cos(rad), s: Math.sin(rad) };
+}
+
+/** Tamaño del frame que contiene la imagen w×h rotada `deg` grados. */
+export function rotatedSize(w, h, deg) {
+  const { c, s } = trig(deg);
+  if (c === 0 || s === 0) return Math.abs(s) === 1 ? { width: h, height: w } : { width: w, height: h };
+  const clean = (v) => Math.round(v * 1e6) / 1e6; // evita que 480.0000000001 suba a 481
+  return {
+    width: Math.ceil(clean(Math.abs(w * c) + Math.abs(h * s))),
+    height: Math.ceil(clean(Math.abs(w * s) + Math.abs(h * c))),
+  };
+}
+
+/** Punto de la imagen original (w×h) → punto en el frame rotado `deg`. */
+export function rotatePoint(x, y, w, h, deg) {
+  const { c, s } = trig(deg);
+  const R = rotatedSize(w, h, deg);
+  const dx = x - w / 2;
+  const dy = y - h / 2;
+  return { x: R.width / 2 + dx * c - dy * s, y: R.height / 2 + dx * s + dy * c };
+}
+
+/** Inversa de rotatePoint: punto del frame rotado `deg` → punto de la imagen original (w×h). */
+export function unrotatePoint(x, y, w, h, deg) {
+  const { c, s } = trig(deg);
+  const R = rotatedSize(w, h, deg);
+  const dx = x - R.width / 2;
+  const dy = y - R.height / 2;
+  return { x: w / 2 + dx * c + dy * s, y: h / 2 - dx * s + dy * c };
+}
+
+/**
+ * Lleva el recuadro del frame rotado `fromDeg` al frame rotado `toDeg` de la
+ * misma imagen original (origW×origH): conserva su centro (la misma zona de la
+ * foto) y su tamaño 3:4, limitado al nuevo frame, y lo encaja dentro.
+ */
+export function rotateRect(rect, origW, origH, fromDeg, toDeg) {
+  const R = rotatedSize(origW, origH, toDeg);
+  const o = unrotatePoint(rect.x + rect.width / 2, rect.y + rect.height / 2, origW, origH, fromDeg);
+  const c = rotatePoint(o.x, o.y, origW, origH, toDeg);
+  const k = Math.min(unitOf(rect), maxUnitFor(R.width, R.height));
+  const r = rectFromUnit(0, 0, k);
+  return clampRectToFrame(
+    { ...r, x: Math.round(c.x - r.width / 2), y: Math.round(c.y - r.height / 2) },
+    R.width,
+    R.height,
+  );
+}

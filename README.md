@@ -42,6 +42,7 @@ La cámara solo funciona por HTTPS o en `localhost`. Vite sirve por HTTPS con un
 ## Uso de la versión con detección (`/auto.html`)
 
 - **Foto:** arrastra o elige una imagen; se respeta la orientación EXIF. La app propone un recuadro a partir de la cara, que puedes mover (arrastrando) y redimensionar (desde las esquinas). También puedes usar las flechas y las teclas `+`/`−`. El recuadro mantiene 3:4, no baja de 480×640 y no sale de la imagen.
+- **Rotar (ambas versiones):** antes de recortar, la imagen (subida o capturada) se puede girar con «↺ 90°» / «↻ 90°» y enderezar con el deslizante de ángulo fino (−45° a +45°). Con ángulo fino, la imagen se agranda para entrar completa y las esquinas vacías quedan en blanco. El recuadro sigue a la misma zona de la foto. En `auto.html` la cara se vuelve a detectar al soltar el deslizante o al girar 90°, y en los giros de 90° se aplica el recuadro automático. En celulares con fotos muy grandes, el navegador puede no poder crear la imagen girada (iOS limita los lienzos a ~16 Mpx); en ese caso se muestra un aviso. Los límites están en `ROTATION` ([src/config.js](src/config.js)).
 - **Zoom (ambas versiones):** en el editor, la rueda del mouse (o el gesto de pellizcar en el trackpad) acerca y aleja la imagen sobre el punto del cursor. También están los botones −/+ y «Ajustar a la vista», y la tecla `0`. Con zoom, arrastrar fuera del recuadro desplaza la vista. El zoom solo cambia la vista: las coordenadas siguen en píxeles nativos y el JPEG sale igual. Los límites están en `ZOOM` ([src/config.js](src/config.js)).
 - **Webcam:** usa un recuadro fijo centrado (el más grande que cabe en el alto). La plantilla se pone verde cuando la cara cumple las tolerancias y solo entonces se habilita «Capturar»; «Forzar captura» lo salta. La vista previa se muestra en espejo, pero la captura y las coordenadas no.
 - **Resolución de la webcam:** por defecto se pide la **máxima** de la cámara. Se abre pidiendo hasta 4K y luego se sube al alto máximo que informa `getCapabilities()`; Firefox no lo soporta y se queda con lo más cercano a 4K. El selector permite bajar a 1920×1080 o 1280×720 si la cámara pierde fps a resolución máxima. Los presets están en `CAMERA_RESOLUTIONS` ([src/config.js](src/config.js)).
@@ -93,7 +94,8 @@ src/detector.js      MediaPipe Face Detector (IMAGE / VIDEO)
 src/camera.js        getUserMedia, selector de cámara, errores de permisos
 src/image-loader.js  carga con orientación EXIF y captura de frames
 src/overlay.js       dibujo de la máscara y la plantilla (canvas a resolución nativa)
-src/editor.js        mover y redimensionar el recuadro
+src/editor.js        mover y redimensionar el recuadro, zoom
+src/rotation.js      girar la imagen (90° y ángulo fino) y sus controles
 src/exporter.js      exportCrop() → Blob JPEG
 src/main.js          interfaz con detección (auto.html)
 src/manual.js        interfaz manual (index.html); no importa detector.js

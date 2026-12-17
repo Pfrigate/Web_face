@@ -12,7 +12,11 @@ import {
   pickLargestFace,
   rectFromFace,
   resizeRect,
+  rotatePoint,
+  rotateRect,
+  rotatedSize,
   scaleRectAroundCenter,
+  unrotatePoint,
   validateFace,
 } from '../src/geometry.js';
 import { hintsFor } from '../src/messages.js';
@@ -332,5 +336,73 @@ describe('editor: mover y redimensionar', () => {
 
   it('clampRectToFrame', () => {
     expect(clampRectToFrame({ x: -5, y: -5, width: 30, height: 40 }, 100, 100)).toEqual({ x: 0, y: 0, width: 30, height: 40 });
+  });
+});
+
+describe('rotación', () => {
+  it('rotatedSize: múltiplos de 90° exactos', () => {
+    expect(rotatedSize(1200, 1600, 0)).toEqual({ width: 1200, height: 1600 });
+    expect(rotatedSize(1200, 1600, 90)).toEqual({ width: 1600, height: 1200 });
+    expect(rotatedSize(1200, 1600, 180)).toEqual({ width: 1200, height: 1600 });
+    expect(rotatedSize(1200, 1600, -90)).toEqual({ width: 1600, height: 1200 });
+    expect(rotatedSize(1200, 1600, 270 + 360)).toEqual({ width: 1600, height: 1200 });
+  });
+
+  it('rotatedSize: 45° contiene la imagen completa', () => {
+    const s = Math.SQRT1_2;
+    expect(rotatedSize(1000, 1000, 45)).toEqual({ width: Math.ceil(2000 * s), height: Math.ceil(2000 * s) });
+    const r = rotatedSize(1200, 1600, 10);
+    expect(r.width).toBeGreaterThan(1200);
+    expect(r.height).toBeGreaterThan(1600);
+  });
+
+  it('90° lleva (0,0) a (H,0) y 180° a (W,H)', () => {
+    expect(rotatePoint(0, 0, 1200, 1600, 90)).toEqual({ x: 1600, y: 0 });
+    expect(rotatePoint(0, 0, 1200, 1600, 180)).toEqual({ x: 1200, y: 1600 });
+    expect(rotatePoint(0, 0, 1200, 1600, -90)).toEqual({ x: 0, y: 1200 });
+  });
+
+  it.each([0, 90, 180, 270, 7.5, -30, 45])('rotatePoint y unrotatePoint son inversas (%s°)', (deg) => {
+    const p = rotatePoint(300, 1100, 1200, 1600, deg);
+    const o = unrotatePoint(p.x, p.y, 1200, 1600, deg);
+    expect(o.x).toBeCloseTo(300, 6);
+    expect(o.y).toBeCloseTo(1100, 6);
+  });
+
+  it.each([
+    [0, 90],
+    [90, 180],
+    [0, 12.5],
+    [12.5, -40],
+    [270, 0],
+  ])('rotateRect %s° → %s°: 3:4, mínimo y dentro del frame', (from, to) => {
+    const W = 3000;
+    const H = 4000;
+    const F = rotatedSize(W, H, from);
+    const rect = centeredRect(F.width, F.height, 0.4);
+    const r = rotateRect(rect, W, H, from, to);
+    const T = rotatedSize(W, H, to);
+    expect(r.width * 4).toBe(r.height * 3);
+    expect(r.width).toBeGreaterThanOrEqual(MIN_CROP.width);
+    expect(r.x).toBeGreaterThanOrEqual(0);
+    expect(r.y).toBeGreaterThanOrEqual(0);
+    expect(r.x + r.width).toBeLessThanOrEqual(T.width);
+    expect(r.y + r.height).toBeLessThanOrEqual(T.height);
+  });
+
+  it('rotateRect conserva la zona de la foto (el centro sigue al mismo punto)', () => {
+    const W = 3000;
+    const H = 4000;
+    const rect = { x: 300, y: 500, width: 960, height: 1280 }; // centro (780, 1140)
+    const r = rotateRect(rect, W, H, 0, 90);
+    const c = rotatePoint(780, 1140, W, H, 90);
+    expect(r.x + r.width / 2).toBeCloseTo(c.x, 0);
+    expect(r.y + r.height / 2).toBeCloseTo(c.y, 0);
+  });
+
+  it('rotateRect achica el recuadro si no cabe en el frame girado', () => {
+    // 1200×1600 con el recuadro máximo (1200×1600); girada 90° el frame es 1600×1200
+    const r = rotateRect({ x: 0, y: 0, width: 1200, height: 1600 }, 1200, 1600, 0, 90);
+    expect(r).toEqual({ x: 350, y: 0, width: 900, height: 1200 });
   });
 });

@@ -85,6 +85,9 @@ select { max-width: 60vw; }
 .zoom-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
 .zoom-bar .btn { padding: 0.3rem 0.65rem; }
 .zoom-bar output { min-width: 4.5ch; text-align: center; font-variant-numeric: tabular-nums; }
+.rotate-bar { margin-top: 0.4rem; }
+.rotate-bar input[type='range'] { flex: 1 1 8rem; min-width: 6rem; width: auto; }
+.rotate-bar output { min-width: 6ch; }
 /* Espejo solo en la vista previa; las coordenadas y la exportación no se espejan */
 .stage.mirrored .base, .stage.mirrored .overlay { transform: scaleX(-1); }
 

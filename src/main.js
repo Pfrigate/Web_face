@@ -19,9 +19,11 @@ import {
   meetsMinimum,
   pickLargestFace,
   rectFromFace,
+  rotateRect,
   scaleRectAroundCenter,
   validateFace,
 } from './geometry.js';
+import { bindRotationControls, rotateCanvas } from './rotation.js';
 import { captureVideoFrame, loadImageFile } from './image-loader.js';
 import { hintsFor } from './messages.js';
 import { drawOverlay } from './overlay.js';
@@ -319,10 +321,27 @@ async function capture() {
 // Editor
 // ---------------------------------------------------------------------------
 
-const ed = { source: null, face: null, faces: [], auto: null };
+// original: imagen sin rotar · source: la rotada (la que se ve, se analiza y se exporta)
+// rotRef: último recuadro elegido y el ángulo en que se eligió (base de cada rotación)
+// detecting: la cara se está buscando de nuevo (tras abrir o rotar)
+const ed = {
+  original: null,
+  source: null,
+  face: null,
+  auto: null,
+  rotation: 0,
+  rotRef: null,
+  rotating: false,
+  detecting: false,
+};
 
 const editor = new Editor(el.edOverlay, {
   evaluate(rect) {
+    if (ed.detecting) {
+      setHints(el.edHints, []);
+      setStatus(el.edStatus, 'Detectando cara…');
+      return { state: 'default', face: null };
+    }
     const v = validateFace(ed.face, rect);
     const state = !ed.face ? 'noFace' : v.ok ? 'ok' : 'default';
     const hints = hintsFor(v.issues, 'editor');
@@ -334,7 +353,9 @@ const editor = new Editor(el.edOverlay, {
     return { state, face: ed.face };
   },
   onChange(rect) {
-    el.edInfo.textContent = `Imagen ${ed.source.width}×${ed.source.height} · recuadro ${rect.width}×${rect.height} en (${rect.x}, ${rect.y})`;
+    if (!ed.rotating) ed.rotRef = { rect: { ...rect }, deg: ed.rotation };
+    const rot = ed.rotation ? ` · rotada ${Number(ed.rotation.toFixed(1))}°` : '';
+    el.edInfo.textContent = `Imagen ${ed.source.width}×${ed.source.height}${rot} · recuadro ${rect.width}×${rect.height} en (${rect.x}, ${rect.y})`;
     el.btnExport.disabled = !meetsMinimum(rect);
   },
 });
@@ -344,6 +365,10 @@ bindZoomControls(editor, {
   fit: $('btn-zoom-fit'),
   level: $('zoom-level'),
 });
+const rotation = bindRotationControls(
+  { left: $('btn-rot-left'), right: $('btn-rot-right'), fine: $('rot-fine'), fineLevel: $('rot-level'), reset: $('btn-rot-reset') },
+  (deg, info) => applyRotation(deg, info),
+);
 
 /**
  * Abre el editor con una imagen nativa (canvas).
@@ -352,12 +377,14 @@ bindZoomControls(editor, {
  */
 async function openEditor(source, { initialRect = null, name = defaultFilename() } = {}) {
   editor.close();
+  ed.original = source;
   ed.source = source;
   ed.face = null;
   ed.auto = null;
-  source.classList.add('base');
-  el.edStage.querySelectorAll('canvas.base').forEach((c) => c.remove());
-  el.edStage.prepend(source);
+  ed.rotation = 0;
+  ed.detecting = false;
+  rotation.reset();
+  showBase(source);
   el.filename.value = sanitizeFilename(name) || defaultFilename();
   showView('editor');
   setStatus(el.edStatus, 'Detectando cara…');
@@ -372,6 +399,26 @@ async function openEditor(source, { initialRect = null, name = defaultFilename()
     );
   }
 
+  const result = await findFace(source);
+  if (!result) return; // se abrió otra imagen (o se rotó) mientras tanto
+  const { face, count } = result;
+  ed.face = face;
+  if (count > 1) addMessage(`Se detectaron ${count} caras; se usa la más grande.`, 'warn');
+  if (!face && !detectorError) addMessage('No se detectó ninguna cara. Puedes ajustar el recuadro a mano o rotar la imagen.', 'warn');
+
+  if (face) {
+    ed.auto = rectFromFace(face, W, H);
+    if (!initialRect) reportAutoRect(ed.auto);
+  }
+  editor.open(W, H, initialRect ?? ed.auto?.rect ?? fallbackRect(W, H));
+  el.edOverlay.focus({ preventScroll: true });
+}
+
+/**
+ * Detecta la cara más grande en `source`. Devuelve null si mientras tanto la
+ * imagen del editor cambió (otra foto u otra rotación): el resultado ya no sirve.
+ */
+async function findFace(source) {
   let faces = [];
   if (!detectorError) {
     try {
@@ -380,19 +427,56 @@ async function openEditor(source, { initialRect = null, name = defaultFilename()
       addMessage(`Error al detectar la cara: ${err.message}`, 'error');
     }
   }
-  if (ed.source !== source) return; // se abrió otra imagen mientras tanto
+  if (ed.source !== source) return null;
+  return pickLargestFace(faces);
+}
 
-  const { face, count } = pickLargestFace(faces);
-  ed.face = face;
-  if (count > 1) addMessage(`Se detectaron ${count} caras; se usa la más grande.`, 'warn');
-  if (!face && !detectorError) addMessage('No se detectó ninguna cara. Puedes ajustar el recuadro a mano.', 'warn');
+/** Pone `canvas` como imagen base del escenario del editor. */
+function showBase(canvas) {
+  canvas.classList.add('base');
+  el.edStage.querySelectorAll('canvas.base').forEach((c) => c !== canvas && c.remove());
+  if (!canvas.isConnected) el.edStage.prepend(canvas);
+}
 
-  if (face) {
-    ed.auto = rectFromFace(face, W, H);
-    if (!initialRect) reportAutoRect(ed.auto);
+/**
+ * Rota la imagen original `deg` grados y lleva el recuadro a la misma zona de
+ * la foto. La cara se vuelve a detectar al terminar (final), no mientras se
+ * arrastra el deslizante. Con giros de 90° se aplica el recuadro automático.
+ */
+async function applyRotation(deg, { final, kind }) {
+  if (!ed.original || !ed.rotRef) return;
+  let rotated;
+  try {
+    rotated = rotateCanvas(ed.original, deg);
+  } catch (err) {
+    addMessage(err.message, 'error');
+    return;
   }
-  editor.open(W, H, initialRect ?? ed.auto?.rect ?? fallbackRect(W, H));
-  el.edOverlay.focus({ preventScroll: true });
+  const { rect, deg: from } = ed.rotRef;
+  const next = rotateRect(rect, ed.original.width, ed.original.height, from, deg);
+  ed.rotation = deg;
+  ed.source = rotated;
+  ed.face = null; // sus coordenadas eran del frame anterior
+  ed.auto = null;
+  ed.detecting = true;
+  showBase(rotated);
+  ed.rotating = true;
+  editor.open(rotated.width, rotated.height, next);
+  ed.rotating = false;
+  if (!final) return;
+
+  const result = await findFace(rotated);
+  if (!result) return;
+  ed.detecting = false;
+  ed.face = result.face;
+  if (ed.face) {
+    ed.auto = rectFromFace(ed.face, rotated.width, rotated.height);
+    if (kind === 'quarter') {
+      editor.setRect(ed.auto.rect); // la foto venía de lado: se propone el recuadro de la cara
+      return;
+    }
+  }
+  editor.render();
 }
 
 function fallbackRect(W, H) {
@@ -425,7 +509,8 @@ el.btnAutoRect.addEventListener('click', () => {
 
 el.btnNew.addEventListener('click', () => {
   editor.close();
-  ed.source = null;
+  Object.assign(ed, { original: null, source: null, face: null, auto: null, rotation: 0, rotRef: null, detecting: false });
+  rotation.reset();
   clearMessages();
   showView('home');
 });

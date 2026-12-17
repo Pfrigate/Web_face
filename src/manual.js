@@ -12,7 +12,8 @@ import {
 import { cameraErrorMessage, cameraSupported, listCameras, startCamera, stopCamera } from './camera.js';
 import { Editor, bindZoomControls } from './editor.js';
 import { defaultFilename, downloadBlob, exportCrop, sanitizeFilename } from './exporter.js';
-import { MIN_UNIT, centeredRect, maxUnitFor, meetsMinimum, scaleRectAroundCenter } from './geometry.js';
+import { MIN_UNIT, centeredRect, maxUnitFor, meetsMinimum, rotateRect, scaleRectAroundCenter } from './geometry.js';
+import { bindRotationControls, rotateCanvas } from './rotation.js';
 import { captureVideoFrame, loadImageFile } from './image-loader.js';
 import { drawOverlay } from './overlay.js';
 
@@ -239,12 +240,17 @@ function capture() {
 // Editor
 // ---------------------------------------------------------------------------
 
-const ed = { source: null };
+// original: imagen sin rotar · source: la rotada (la que se ve y se exporta)
+// rotRef: último recuadro elegido por el usuario y el ángulo en que lo eligió;
+// al rotar se parte siempre de él, así no se acumulan redondeos.
+const ed = { original: null, source: null, rotation: 0, rotRef: null, rotating: false };
 
 const editor = new Editor(el.edOverlay, {
   evaluate: () => ({ state: 'default', face: null }),
   onChange(rect) {
-    el.edInfo.textContent = `Imagen ${ed.source.width}×${ed.source.height} · recuadro ${rect.width}×${rect.height} en (${rect.x}, ${rect.y})`;
+    if (!ed.rotating) ed.rotRef = { rect: { ...rect }, deg: ed.rotation };
+    const rot = ed.rotation ? ` · rotada ${Number(ed.rotation.toFixed(1))}°` : '';
+    el.edInfo.textContent = `Imagen ${ed.source.width}×${ed.source.height}${rot} · recuadro ${rect.width}×${rect.height} en (${rect.x}, ${rect.y})`;
     el.btnExport.disabled = !meetsMinimum(rect);
   },
 });
@@ -254,6 +260,37 @@ bindZoomControls(editor, {
   fit: $('btn-zoom-fit'),
   level: $('zoom-level'),
 });
+const rotation = bindRotationControls(
+  { left: $('btn-rot-left'), right: $('btn-rot-right'), fine: $('rot-fine'), fineLevel: $('rot-level'), reset: $('btn-rot-reset') },
+  (deg) => applyRotation(deg),
+);
+
+/** Pone `canvas` como imagen base del escenario del editor. */
+function showBase(canvas) {
+  canvas.classList.add('base');
+  el.edStage.querySelectorAll('canvas.base').forEach((c) => c !== canvas && c.remove());
+  if (!canvas.isConnected) el.edStage.prepend(canvas);
+}
+
+/** Rota la imagen original `deg` grados y lleva el recuadro a la misma zona de la foto. */
+function applyRotation(deg) {
+  if (!ed.original || !ed.rotRef) return;
+  let rotated;
+  try {
+    rotated = rotateCanvas(ed.original, deg);
+  } catch (err) {
+    addMessage(err.message, 'error');
+    return;
+  }
+  const { rect, deg: from } = ed.rotRef;
+  const next = rotateRect(rect, ed.original.width, ed.original.height, from, deg);
+  ed.rotation = deg;
+  ed.source = rotated;
+  showBase(rotated);
+  ed.rotating = true;
+  editor.open(rotated.width, rotated.height, next);
+  ed.rotating = false;
+}
 
 /**
  * @param {HTMLCanvasElement} source  imagen nativa
@@ -261,10 +298,11 @@ bindZoomControls(editor, {
  */
 function openEditor(source, { initialRect = null, name = defaultFilename() } = {}) {
   editor.close();
+  ed.original = source;
   ed.source = source;
-  source.classList.add('base');
-  el.edStage.querySelectorAll('canvas.base').forEach((c) => c.remove());
-  el.edStage.prepend(source);
+  ed.rotation = 0;
+  rotation.reset();
+  showBase(source);
   el.filename.value = sanitizeFilename(name) || defaultFilename();
   showView('editor');
 
@@ -286,7 +324,8 @@ el.btnCenterRect.addEventListener('click', () => {
 
 el.btnNew.addEventListener('click', () => {
   editor.close();
-  ed.source = null;
+  Object.assign(ed, { original: null, source: null, rotation: 0, rotRef: null });
+  rotation.reset();
   clearMessages();
   showView('home');
 });
