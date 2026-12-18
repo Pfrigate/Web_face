@@ -357,7 +357,9 @@ export function rotateRect(rect, origW, origH, fromDeg, toDeg) {
   const R = rotatedSize(origW, origH, toDeg);
   const o = unrotatePoint(rect.x + rect.width / 2, rect.y + rect.height / 2, origW, origH, fromDeg);
   const c = rotatePoint(o.x, o.y, origW, origH, toDeg);
-  const k = Math.min(unitOf(rect), maxUnitFor(R.width, R.height));
+  // Si el recuadro venía por debajo del mínimo (la imagen no lo permitía) y el
+  // frame girado ya lo permite, se lleva al mínimo; nunca más grande que el frame.
+  const k = Math.min(Math.max(unitOf(rect), MIN_UNIT), maxUnitFor(R.width, R.height));
   const r = rectFromUnit(0, 0, k);
   return clampRectToFrame(
     { ...r, x: Math.round(c.x - r.width / 2), y: Math.round(c.y - r.height / 2) },

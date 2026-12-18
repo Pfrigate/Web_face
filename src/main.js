@@ -79,6 +79,33 @@ function addMessage(text, type = 'info') {
   div.className = `msg ${type}`;
   div.textContent = text;
   el.messages.append(div);
+  return div;
+}
+
+/**
+ * Avisos que dependen de la imagen tal como está (tamaño, cara detectada,
+ * recuadro automático). Se borran y se vuelven a calcular al rotarla.
+ */
+function addImageMessage(text, type = 'info') {
+  addMessage(text, type).dataset.scope = 'image';
+}
+
+function clearImageMessages() {
+  el.messages.querySelectorAll('[data-scope="image"]').forEach((m) => m.remove());
+}
+
+/** Avisa si en la imagen (ya rotada) no cabe el recorte mínimo. */
+function checkImageSize(W, H) {
+  if (maxUnitFor(W, H) >= MIN_UNIT) return true;
+  const tail = maxUnitFor(H, W) >= MIN_UNIT ? 'Gírala 90° para que quepa.' : 'No se agranda la imagen, así que no se puede exportar.';
+  addImageMessage(`La imagen (${W}×${H}) es más pequeña que el mínimo de ${MIN_CROP.width}×${MIN_CROP.height}. ${tail}`, 'error');
+  return false;
+}
+
+/** Avisos de la detección: varias caras o ninguna. */
+function reportFaces(face, count) {
+  if (count > 1) addImageMessage(`Se detectaron ${count} caras; se usa la más grande.`, 'warn');
+  if (!face && !detectorError) addImageMessage('No se detectó ninguna cara. Puedes ajustar el recuadro a mano o rotar la imagen.', 'warn');
 }
 
 function setStatus(node, text, type = '') {
@@ -392,19 +419,13 @@ async function openEditor(source, { initialRect = null, name = defaultFilename()
 
   const W = source.width;
   const H = source.height;
-  if (maxUnitFor(W, H) < MIN_UNIT) {
-    addMessage(
-      `La imagen (${W}×${H}) es más pequeña que el mínimo de ${MIN_CROP.width}×${MIN_CROP.height}. No se agranda la imagen, así que no se puede exportar.`,
-      'error',
-    );
-  }
+  checkImageSize(W, H);
 
   const result = await findFace(source);
   if (!result) return; // se abrió otra imagen (o se rotó) mientras tanto
   const { face, count } = result;
   ed.face = face;
-  if (count > 1) addMessage(`Se detectaron ${count} caras; se usa la más grande.`, 'warn');
-  if (!face && !detectorError) addMessage('No se detectó ninguna cara. Puedes ajustar el recuadro a mano o rotar la imagen.', 'warn');
+  reportFaces(face, count);
 
   if (face) {
     ed.auto = rectFromFace(face, W, H);
@@ -424,7 +445,7 @@ async function findFace(source) {
     try {
       faces = await detectImage(source);
     } catch (err) {
-      addMessage(`Error al detectar la cara: ${err.message}`, 'error');
+      addImageMessage(`Error al detectar la cara: ${err.message}`, 'error');
     }
   }
   if (ed.source !== source) return null;
@@ -459,6 +480,9 @@ async function applyRotation(deg, { final, kind }) {
   ed.face = null; // sus coordenadas eran del frame anterior
   ed.auto = null;
   ed.detecting = true;
+  // Los avisos de la imagen anterior ya no aplican: se recalculan para la rotada.
+  clearImageMessages();
+  checkImageSize(rotated.width, rotated.height);
   showBase(rotated);
   ed.rotating = true;
   editor.open(rotated.width, rotated.height, next);
@@ -469,9 +493,11 @@ async function applyRotation(deg, { final, kind }) {
   if (!result) return;
   ed.detecting = false;
   ed.face = result.face;
+  reportFaces(result.face, result.count);
   if (ed.face) {
     ed.auto = rectFromFace(ed.face, rotated.width, rotated.height);
     if (kind === 'quarter') {
+      reportAutoRect(ed.auto);
       editor.setRect(ed.auto.rect); // la foto venía de lado: se propone el recuadro de la cara
       return;
     }
@@ -487,17 +513,17 @@ function fallbackRect(W, H) {
 function reportAutoRect(auto) {
   if (auto.faceTooSmall) {
     const w = Math.floor(auto.idealWidth);
-    addMessage(
-      `Cara demasiado pequeña: el recorte ideal sería de ${w}×${Math.floor((w * 4) / 3)} px, menor que ${MIN_CROP.width}×${MIN_CROP.height}. ` +
-        'No se agranda la imagen: usa una foto con más resolución o con la cara más cerca. ' +
+    addImageMessage(
+      `Cara demasiado pequeña: ${w}×${Math.floor((w * 4) / 3)} px, menor que ${MIN_CROP.width}×${MIN_CROP.height}. ` +
+        'Usa una foto con más resolución o con la cara más cerca. ' +
         (auto.imageTooSmall ? '' : 'El recuadro se ajustó al mínimo.'),
       'error',
     );
   }
   if (auto.doesNotFit) {
-    addMessage('El recuadro ideal no cabe en la imagen (la cara está muy cerca o muy grande): se usó el más grande posible.', 'warn');
+    addImageMessage('La cara está muy cerca o muy grande: se usó el más grande posible.', 'warn');
   } else if (auto.shifted) {
-    addMessage('El recuadro se desplazó para que quepa dentro de la imagen.', 'info');
+    addImageMessage('El recuadro se desplazó para que quepa dentro de la imagen.', 'info');
   }
 }
 

@@ -400,6 +400,16 @@ describe('rotación', () => {
     expect(r.y + r.height / 2).toBeCloseTo(c.y, 0);
   });
 
+  it('rotateRect lleva al mínimo un recuadro chico si al girar la imagen ya lo permite', () => {
+    // 640×480: no cabe 480×640, el recuadro inicial queda en 360×480 (k = 120).
+    const start = scaleRectAroundCenter(centeredRect(640, 480, 0.78), 0, 640, 480);
+    expect(start.height).toBeLessThan(MIN_CROP.height);
+    // Girada 90° es 480×640: ahora sí cabe el mínimo.
+    expect(rotateRect(start, 640, 480, 0, 90)).toEqual({ x: 0, y: 0, width: 480, height: 640 });
+    // Al volver a 0° vuelve a no caber: queda el más grande posible.
+    expect(rotateRect(start, 640, 480, 0, 0).height).toBe(480);
+  });
+
   it('rotateRect achica el recuadro si no cabe en el frame girado', () => {
     // 1200×1600 con el recuadro máximo (1200×1600); girada 90° el frame es 1600×1200
     const r = rotateRect({ x: 0, y: 0, width: 1200, height: 1600 }, 1200, 1600, 0, 90);

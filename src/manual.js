@@ -63,6 +63,20 @@ function addMessage(text, type = 'info') {
   div.className = `msg ${type}`;
   div.textContent = text;
   el.messages.append(div);
+  return div;
+}
+
+/**
+ * Avisa si en la imagen (ya rotada) no cabe el recorte mínimo. El aviso
+ * anterior se quita siempre: si al rotar ya cabe, desaparece.
+ */
+function checkImageSize(W, H) {
+  el.messages.querySelectorAll('[data-scope="image"]').forEach((m) => m.remove());
+  if (maxUnitFor(W, H) >= MIN_UNIT) return true;
+  const tail = maxUnitFor(H, W) >= MIN_UNIT ? 'Gírala 90° para que quepa.' : 'No se agranda la imagen, así que no se puede exportar.';
+  addMessage(`La imagen (${W}×${H}) es más pequeña que el mínimo de ${MIN_CROP.width}×${MIN_CROP.height}. ${tail}`, 'error').dataset.scope =
+    'image';
+  return false;
 }
 
 function setStatus(node, text, type = '') {
@@ -286,6 +300,7 @@ function applyRotation(deg) {
   const next = rotateRect(rect, ed.original.width, ed.original.height, from, deg);
   ed.rotation = deg;
   ed.source = rotated;
+  checkImageSize(rotated.width, rotated.height);
   showBase(rotated);
   ed.rotating = true;
   editor.open(rotated.width, rotated.height, next);
@@ -308,12 +323,7 @@ function openEditor(source, { initialRect = null, name = defaultFilename() } = {
 
   const W = source.width;
   const H = source.height;
-  if (maxUnitFor(W, H) < MIN_UNIT) {
-    addMessage(
-      `La imagen (${W}×${H}) es más pequeña que el mínimo de ${MIN_CROP.width}×${MIN_CROP.height}. No se agranda la imagen, así que no se puede exportar.`,
-      'error',
-    );
-  }
+  checkImageSize(W, H);
   editor.open(W, H, initialRect ?? centeredStartRect(W, H));
   el.edOverlay.focus({ preventScroll: true });
 }
